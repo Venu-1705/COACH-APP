@@ -1,0 +1,24 @@
+Foundation: DB, seed, 5-tab nav
+Goal: schema + seed + add Resources tab shell.
+
+Drizzle migrations for these tables (money in paise):
+product_categories, products, product_variants, product_reviews, shop_banners, coach_product_recommendations, addresses, carts, cart_items, shop_orders, shop_order_items, shop_order_events, invoices, lab_packages, lab_tests, lab_bookings, lab_reports, coach_lab_recommendations. Extend access_grants.data_categories_granted to allow 'lab_results'.
+Seed script: 5 categories, 24 products, 3 banners, 6 lab packages, 1 mock lab report with 2 abnormal flags for the demo user.
+Update BottomTabs: insert "Resources" between Programs and Profile (lucide Grid icon, green active state, label "Resources").
+Create app/(tabs)/resources/_layout.tsx with a sticky header and a SegmentedControl (Shop / Lab Tests & Reports). Persist active sub-tab to AsyncStorage. Render placeholder screens for each.
+
+Done when: migrations run, seed populates, 5-tab nav visible, both sub-tab placeholders open.
+
+STEP 2 — Shop tab: Home + Catalog + PDP
+Goal: product discovery flow.
+
+Build GET /shop/home returning {banners, stats, categories, bestsellers, offers, newInStore, coachCurated, featured}.
+Build GET /shop/categories/:slug/products with sort/brand/price/discount filters + pagination.
+Build GET /shop/products/:id.
+Build reusable components: <PromoCarousel>, <StatStrip>, <CategoryGrid>, <ProductCard>, <RatingPill>, <PriceRow>, <QuantityStepper>, <EmptyState>.
+Shop Home screen, sections top-to-bottom:
+sticky search → hero promo carousel (autoplay 5s, dots) → stat strip (12K+ Users · 4.7 Rated · 200+ Coaches · 9-day Avg Streak) → 2-col category grid → Bestsellers H-scroll → Offer Zone 2-col → New In Store 2-col → Coach-Curated section (only if recs exist; coach avatar + clinical note per product) → "Explore What's New" black editorial band → featured product block (image + 3 green-tick benefits + Shop Now) → email capture → footer.
+Category listing screen (2-col grid + filter sheet).
+Product detail screen (image gallery, variant chips, quantity stepper, accordion sections, reviews, related, sticky bottom Add to Cart + Buy Now).
+
+Done when: browse from Resources → Shop → category → product works with real seed data, all dark-mode parity, no white flashes.

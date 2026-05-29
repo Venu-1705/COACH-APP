@@ -1,0 +1,53 @@
+Build the full gamification system that wraps around the daily meal logging.
+
+STREAK LOGIC:
+- A day is "completed" if the user logs at least 2 out of 3 main meals (breakfast, lunch, dinner)
+- Snack logging is bonus XP only, doesn't affect streak
+- Streak increments at midnight IST if the day was completed
+- Streak resets to 0 if a day is missed (unless streak protection token is used)
+
+STREAK PROTECTION:
+- Users earn 1 "Skip Day" token for every 7-day streak achieved
+- Max 1 token can be held at a time
+- If a user misses a day and has a token, the app auto-uses it and shows: "Streak protected! Your Skip Day token was used."
+- Token icon appears next to the streak counter when held (shield icon)
+
+XP & POINTS:
+- Followed planned meal: +10 XP
+- Logged alternative meal: +5 XP
+- Logged all 3 meals in a day: +15 XP bonus
+- Shared a recipe: +10 XP
+- Liked/commented on community post: +2 XP
+- Completed a week of logging: +50 XP bonus
+
+LEAGUE SYSTEM:
+- Tiers: Bronze → Silver → Gold → Diamond
+- Computed weekly per program
+- Top 20% of program → promoted
+- Bottom 20% → demoted
+- Middle 60% → stay
+- League badge shown on: home screen, leaderboard, profile, community posts
+
+BADGES & ACHIEVEMENTS:
+Create a badge collection screen (accessible from Profile):
+- "First Meal" — log your first meal
+- "3-Day Streak" — maintain a 3-day streak
+- "7-Day Streak" — 7 days
+- "30-Day Streak" — 30 days (rare, special animation)
+- "Perfect Week" — log all meals for 7 consecutive days
+- "Recipe Chef" — share your first recipe
+- "Community Star" — get 10 likes on a post
+- "Social Butterfly" — add 5 friends
+- "League Climber" — get promoted to a new league tier
+
+Each badge: icon (locked = grayscale, unlocked = color), title, description, date earned.
+Earning a badge triggers a full-screen celebration modal with the badge animation.
+
+WEEKLY SUMMARY (push notification + in-app card every Monday):
+- "Your week in review"
+- Meals logged: X/21
+- Adherence: X%
+- Streak: X days
+- XP earned: X
+- League movement: promoted/stayed/demoted
+- Leaderboard rank: #X of Y

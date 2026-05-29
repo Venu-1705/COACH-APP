@@ -1,0 +1,50 @@
+Move Daily Habits from a standalone tab into the active program context, and make it fully functional.
+
+CURRENT STATE: Daily Habits is a standalone tab showing a list (Morning Walk, Water, Vegetables, Meditation, Sleep, Yoga) with checkboxes. None of the checkboxes work. The "+" button to add habits doesn't work. This feature wasn't in the original Notion spec.
+
+RESTRUCTURE:
+- Remove Daily Habits as a standalone screen
+- Move it INSIDE the active program detail view
+- When user taps "Continue" on an enrolled program → Program Home screen has 3 sub-tabs:
+  "Diet Plan" (today's meals) | "Habits" (daily habits) | "Sessions" (upcoming)
+
+HABITS SUB-TAB:
+
+TODAY'S HABITS:
+- Progress bar at top: "3/8 done today — 37%"
+- Habit list (each habit is a card):
+  - Icon (relevant to category) + Habit name + Category tag (Exercise/Hydration/Diet/Mindfulness/Sleep)
+  - Frequency label: "Daily" or "3x per week"
+  - Checkbox on the right: tapping it toggles completion
+    - Unchecked: empty circle
+    - Checked: green circle with white checkmark + subtle celebration animation (bounce)
+    - +3 XP per habit completed
+  - If a habit has a time: show time label ("7:00 AM")
+
+- Habits are SORTED: uncompleted at top, completed at bottom (with strikethrough text)
+
+"+" ADD HABIT BUTTON:
+- Opens an "Add Habit" form:
+  - Habit name (text input)
+  - Category picker: Exercise / Hydration / Diet / Mindfulness / Sleep / Custom
+  - Frequency: Daily / Weekdays / 3x per week / Weekly
+  - Reminder time (optional): time picker
+  - "Add Habit" button
+- Writes to habits table: user_id, program_id, name, category, frequency, reminder_time
+
+COACH-ASSIGNED HABITS:
+- Coaches can assign habits through the coach dashboard (they appear with a "Assigned by [Coach]" label)
+- Coach-assigned habits cannot be deleted by the user (only hidden)
+- User-created habits can be edited or deleted (swipe left to reveal delete)
+
+HABIT STREAKS:
+- Each individual habit tracks its own mini-streak
+- Show a small flame icon + streak count on each habit card: "🔥 5 days"
+- Breaking a habit streak (missing a day) resets that specific habit's streak to 0
+
+WEEKLY HABIT SUMMARY:
+- Below the daily list, show a 7-day dot grid per habit (Mon-Sun):
+  - Green dot = completed
+  - Gray dot = missed
+  - Empty dot = future
+- This gives a visual "GitHub contribution graph" feel for each habit

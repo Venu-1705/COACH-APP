@@ -1,0 +1,39 @@
+Build the Programs section of the user app.
+
+BACKEND CONTEXT: The admin panel has a Programs page showing 9 programs (Transform 90, PCOS Wellness Journey, Diabetic Diet Control, Mindful Eating Mastery, etc.) with status, coach name, enrolled users, duration, avg completion %, and price. The Services page has 7 services with pricing (₹1,499–₹49,999). These map to the user's browse and enroll experience.
+
+PROGRAMS TAB (bottom navigation):
+- Top: "Explore Programs" header
+- Search bar: "Search programs..."
+- Filter chips (horizontal scroll): All, Weight Loss, PCOD/PCOS, Gut Health, Diabetes, Wellness, Prenatal, Muscle Gain
+- Difficulty filter: All, Beginner, Intermediate, Advanced
+
+PROGRAM CARDS (same visual style as admin but user-friendly):
+- Colorful gradient header image (match the admin program cards' style — pink, green, orange, blue gradients)
+- Program title (bold)
+- Coach name + avatar (small)
+- Duration badge (e.g., "12 weeks")
+- Enrolled count (e.g., "156 enrolled")
+- Rating (stars + number)
+- Price (e.g., "₹4,999") — if free, show "Free" in green
+- Avg completion % as a thin progress bar at the bottom of the card
+
+PROGRAM DETAIL VIEW (tap a program card):
+- Hero section: gradient background + program title + coach info
+- "About this Program" — description text
+- What's included: bullet list (e.g., "Personalized diet chart", "Weekly group calls", "Community access", "1-on-1 check-ins")
+- Program schedule / curriculum overview (week-by-week outline if available)
+- Coach bio card: photo, name, specialization, rating, number of clients
+- Reviews section: ratings from past participants (star rating + text review)
+- Price + "Enroll Now" button (green, sticky at bottom)
+- If already enrolled: show "Continue Program" button instead, with progress bar
+
+ENROLLMENT FLOW:
+- "Enroll Now" → Payment screen (Razorpay checkout) → Success screen with confetti → Redirect to program home
+- DPDP consent modal appears before payment:
+  "By enrolling, you grant [Coach Name] access to: your meal logs, weight/BMI logs, and symptom notes — for the duration of this program ([Start Date] to [End Date]). This access will be automatically removed when the program ends."
+  [Confirm & Enroll] [Cancel]
+
+MY PROGRAMS:
+- Accessible from Programs tab via a toggle: "Explore" | "My Programs"
+- Shows cards for enrolled programs with progress %, next session date, and "Continue" button

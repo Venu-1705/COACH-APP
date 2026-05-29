@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "AE0VbW3ma6AKfGPKe5Hew"
+uri = "file://artifacts/mobile/assets/images/icon.png"
+type = "image"
+title = "vitale app icon"
+
+[[generated]]
+id = "iXjANWJjObxNE9F4elIIJ"
+uri = "file://artifacts/mobile/assets/images/recipe-hero.png"
+type = "image"
+title = "recipe hero"
+
+[[generated]]
+id = "lrIwXnPstDk8WEwAO4LDV"
+uri = "file://artifacts/mobile/assets/images/recipe-smoothie.png"
+type = "image"
+title = "smoothie bowl"
+
+[[generated]]
+id = "1qbM6azJk84Obg1MtUDm_"
+uri = "file://artifacts/mobile/assets/images/recipe-salmon.png"
+type = "image"
+title = "salmon recipe"

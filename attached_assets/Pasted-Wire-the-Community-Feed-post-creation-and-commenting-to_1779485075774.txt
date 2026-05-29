@@ -1,0 +1,43 @@
+Wire the Community Feed, post creation, and commenting to be fully functional.
+
+CURRENT STATE: Community shows posts with likes/comments counts, channel pills, Coach badges. But creating posts, liking, commenting, and bookmarking are likely non-functional.
+
+MAKE FUNCTIONAL:
+
+1. POST CREATION (green "+" FAB in community):
+   - Tapping FAB opens a full-screen post composer (modal, slide up):
+     - Top bar: "X" close | Channel dropdown (General, Recipes, Q&A, Tips) | "Post" button (green, disabled until text entered)
+     - User avatar + name
+     - Text input area (placeholder: "Share with the community...")
+     - Bottom toolbar: Camera (photo attach), Recipe (opens recipe form), Poll (2-4 option poll)
+     - Image preview with remove "X" if photo attached
+   - On "Post" tap: optimistic UI (post appears in feed immediately), writes to posts table
+   - Post appears at top of the selected channel feed
+
+2. LIKING:
+   - Tapping heart icon toggles like state
+   - Heart fills red when liked, empties when unliked
+   - Like count updates immediately (optimistic)
+   - Writes to likes table: post_id, user_id, created_at
+   - +2 XP for the post author when their post is liked
+
+3. COMMENTING:
+   - Tapping comment icon or the post card opens Post Detail view (already built — page 13)
+   - Comment input at bottom (already has the UI): typing text + tapping green send arrow creates a comment
+   - Comment appears immediately in the thread (optimistic UI)
+   - Writes to comments table: post_id, user_id, content_text, created_at
+   - "Reply" button on each comment: focuses input with "@username" prefix, creates an indented reply
+
+4. BOOKMARKING:
+   - Tapping bookmark icon toggles save state (filled = saved)
+   - Saved posts accessible from Profile → Saved Posts (add this menu item if not present)
+
+5. CHANNEL FILTERING:
+   - Tapping a channel pill (All, General, Recipes, Q&A, etc.) filters the feed to show only posts from that channel
+   - "All" shows everything
+   - Feed should pull-to-refresh
+   - Infinite scroll pagination (load 10 posts at a time)
+
+6. SEARCH (magnifying glass icon at top):
+   - Opens a search bar that filters posts by text content, author name, or recipe name
+   - Show search results as a filtered feed

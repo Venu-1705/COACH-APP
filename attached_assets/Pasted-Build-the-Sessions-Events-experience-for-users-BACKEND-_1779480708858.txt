@@ -1,0 +1,36 @@
+Build the Sessions & Events experience for users.
+
+BACKEND CONTEXT: The admin panel has Events page (9 upcoming: Hive Connect, Inner Circle Recharge, PCOS Diet Q&A, Meal Prep Sunday, etc.) and Workshops page (4 upcoming: Inner Circle Recharge, Lakshmi Kataksh, PCOS Diet Q&A, Meal Prep Sunday). Zoom integration is connected. The coach side shows scheduled 1-on-1 and group sessions with "Start Meeting" buttons.
+
+USER'S SESSIONS VIEW:
+- Accessible from Home Screen (upcoming session card) and from Program detail view
+- Tab within Programs or as a top-level section: "My Sessions"
+
+UPCOMING SESSIONS LIST:
+- Sorted by date (nearest first)
+- Each session card:
+  - Date + day label (e.g., "SAT, 26 APR")
+  - Time + timezone (e.g., "6:00 PM – 7:30 PM IST")
+  - Session title (e.g., "PCOS Diet Q&A")
+  - Type badge: 1-on-1 (blue) | Group (purple) | Workshop (teal) | Webinar (orange) | In-Person (red)
+  - Coach name + avatar
+  - If group/workshop: "X/Y registered" count
+  - If paid: price badge
+  - "Join" button — enabled 5 minutes before start time, opens Zoom link or in-platform video
+  - If upcoming (not yet joinable): "Add to Calendar" button (generates .ics file or Google Calendar link)
+  - 3-dot menu: Cancel registration, View details
+
+SESSION DETAIL VIEW:
+- Session info (title, date, time, duration, type, coach)
+- Description / agenda
+- Materials section: attached PDFs/documents from coach (e.g., "PCOS Diet Guide.pdf", "Shopping List.pdf") — downloadable
+- If workshop: list of other registered participants (avatars + names, max 10 shown + "+X more")
+- If completed: recording link (if coach uploaded), session notes, "Rate this session" prompt
+
+PAST SESSIONS:
+- Tab toggle: "Upcoming" | "Past"
+- Past sessions show: date, title, attendance status (Attended / Missed), recording link if available
+
+NOTIFICATIONS:
+- Push notification 15 minutes before a session: "[Session Title] starts in 15 minutes. Tap to join."
+- Push notification 1 hour before: "Reminder: [Session Title] at [Time] today"

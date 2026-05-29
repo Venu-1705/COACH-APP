@@ -1,0 +1,43 @@
+CRITICAL NAVIGATION OVERHAUL — Reduce from 8 tabs to 4 tabs.
+
+CURRENT PROBLEM:
+The bottom navigation bar currently has 8 tabs: Home, Consult, Community, Recipes, Habits, Programs, Ask AI, Profile. This is severely crowded — labels are truncated ("Comm...", "Progr..."), icons are too small to tap accurately, and it violates both Apple Human Interface Guidelines (max 5 tabs) and Material Design specs (max 5 destinations). Every top health app uses 4-5 tabs maximum.
+
+NEW 4-TAB STRUCTURE:
+
+Tab 1: HOME (house icon)
+- Stays as-is. This is the daily dashboard (streak, today's plan, stats, week review, community preview)
+- The "+" FAB (floating action button) stays on this screen for quick health logging
+
+Tab 2: COMMUNITY (people/chat icon)
+- Contains everything currently in Community: Feed, Leaderboard, Friends (the 3 sub-tabs stay)
+- Recipes becomes a CHANNEL within the community feed (it already has a "Recipes" channel pill) — remove the separate Recipes tab
+- The standalone Recipes grid browse view becomes accessible from: Community → Recipes channel → "Browse All Recipes" button at top, which opens the full grid view as a pushed screen (not a tab)
+
+Tab 3: PROGRAMS (grid/book icon)
+- Contains: Explore Programs + My Programs toggle (already built)
+- My Sessions lives inside My Programs (already built this way)
+- Daily Habits moves INTO the active program view — habits are program-specific, not a standalone feature. When user taps "Continue" on an enrolled program, they see: Program Overview → Diet Chart → Habits → Sessions. Habits is a sub-section, not a top-level destination
+
+Tab 4: PROFILE (person icon)
+- Stays as-is. Contains: stats, badges, menu list (My Programs, Recipes, Health Profile, Sessions, Friends, Settings, Help, Log Out)
+
+WHERE DO REMOVED TABS GO:
+- "Consult" → moves into Programs tab. Add a "Book Consultation" card at the top of Explore Programs, or as a section in the active program detail view. Consultations are part of the coaching relationship, not a standalone marketplace
+- "Recipes" → becomes browseable from Community Recipes channel + from Profile → My Recipes + from Home screen meal card (tap a meal → "View Recipe")
+- "Habits" → moves inside the active program view as a sub-section
+- "Ask AI" → becomes a floating chat bubble (small green circle with leaf icon) that appears on ALL screens in the bottom-right corner, ABOVE the tab bar. Tapping it opens the AI chat as a modal/bottom sheet overlay, not a full tab. This is the WhatsApp-style chat head pattern — always accessible, never takes a tab slot
+
+IMPLEMENTATION DETAILS:
+- Tab bar height: 56px (iOS standard) with 12px icon + 10px label
+- Active tab: green icon (#22C55E) + green label text
+- Inactive tabs: gray icon (#6B7280) + gray label
+- Tab labels: "Home", "Community", "Programs", "Profile" — NO truncation, all fit cleanly
+- Safe area padding at bottom for iPhone home indicator
+- The green "+" FAB on Home screen: position it 16px above the tab bar, right-aligned (right: 20px). It should NOT overlap with the tab bar
+- Ask AI chat bubble: 48px green circle, position fixed, bottom: 80px (above tab bar), right: 20px. Only visible on Home and Community tabs (not on Programs or Profile to reduce clutter). Shows a subtle pulse animation on first launch to draw attention
+
+ANIMATION:
+- Tab switching: instant (no transition animation — tabs should feel immediate)
+- AI chat bubble: slides up from bottom when appearing, slides down when dismissed
+- Page transitions within a tab (e.g., tapping a program card → program detail): slide-in from right (standard iOS push navigation)

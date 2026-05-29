@@ -1,0 +1,57 @@
+Build the Recipe Detail view — currently tapping a recipe card in the Recipes grid shows nothing.
+
+TRIGGER: Tapping any recipe card in the Recipes browse grid (page 11 of screenshots).
+
+RECIPE DETAIL SCREEN (push navigation from recipes grid):
+
+TOP:
+- Hero image of the dish (full width, 280px height, rounded bottom corners)
+- Back arrow (top left, white, over image)
+- Bookmark icon (top right, over image)
+- Share icon (next to bookmark)
+
+BELOW IMAGE:
+- Recipe title (large, bold, white): "PCOS-Friendly Quinoa Khichdi"
+- Author row: avatar + "Dr. Priya Menon" + Coach badge
+- Rating: ★ 4.8 (142 saves)
+- Tags: "Veg", "High Protein" (green pills)
+
+NUTRITION SUMMARY (horizontal card):
+- 4 circular mini-badges in a row:
+  310 kcal | 18g protein | 42g carbs | 8g fat
+- "Per serving" label
+
+SERVINGS ADJUSTER:
+- "Servings: [–] 2 [+]"
+- Changing servings recalculates all ingredient quantities proportionally
+
+INGREDIENTS SECTION:
+- Header: "Ingredients" + toggle "I have these" (master checkbox)
+- Checklist format — each ingredient is a row:
+  - Checkbox + "1 cup quinoa, rinsed"
+  - Checkbox + "1/2 cup moong dal"
+  - Checkbox + "2 cups water"
+  - etc.
+- Checking off items helps users shop or track what they have
+- Unchecked items count shown: "3 items remaining"
+
+PREPARATION STEPS:
+- Numbered steps with generous padding:
+  1. "Wash quinoa and moong dal thoroughly..."
+  2. "Heat ghee in a pressure cooker..."
+  3. etc.
+- Each step can be tapped to mark as done (strikethrough + green check)
+
+ACTION BUTTONS (sticky bottom):
+- "Add to My Meal Log" (green, primary) — opens a meal slot picker (Breakfast/Lunch/Dinner/Snack) → logs this recipe as today's meal for that slot
+- "Save Recipe" (outlined) — bookmarks to My Recipes in Profile
+
+COMMENTS SECTION (below steps):
+- Same comment UI as post detail
+- Users can comment on recipes: "Tried this, loved it!", "Can I substitute quinoa with brown rice?"
+
+ALSO FIX IN RECIPES BROWSE GRID:
+- Search bar: wire to filter recipes by title text match
+- "Coach Picks" filter: show only recipes where is_featured = true
+- "Most Saved" filter: sort by bookmark count descending
+- "My Recipes" filter: show only recipes where author_id = current user

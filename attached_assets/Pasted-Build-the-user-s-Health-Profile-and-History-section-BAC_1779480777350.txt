@@ -1,0 +1,48 @@
+Build the user's Health Profile and History section.
+
+BACKEND CONTEXT: The admin has health_records table (user_id, record_type, value, unit, recorded_date, source) and access_grants table controlling coach visibility. The coach's client view shows per-client health data. This is the user's personal, private view of their own complete history.
+
+LOCATION: Profile tab → "Health Profile" section, or a dedicated "Health" tab if space allows.
+
+HEALTH PROFILE SCREEN:
+
+1. PERSONAL METRICS CARD (editable by user):
+   - Height, Weight, Age, Gender
+   - BMI (auto-calculated, shown with color indicator: underweight/normal/overweight/obese)
+   - Health conditions tags (PCOD, Diabetes, Thyroid, etc. — multi-select)
+   - Allergies / dietary restrictions (multi-select: Lactose intolerant, Gluten free, Nut allergy, etc.)
+   - "Last updated: [date]" — "Update" button
+
+2. HEALTH TIMELINE (the Apple Health-inspired longitudinal view):
+   - Vertical scrollable timeline, most recent at top
+   - Each entry:
+     - Date marker (left side, vertical line connecting entries)
+     - Entry type icon + label:
+       - Weight log (scale icon)
+       - Symptom note (clipboard icon)
+       - Lab result (test tube icon)
+       - Program milestone (flag icon)
+       - Coach note (message icon) — visible only during active program
+     - Value/content
+     - Source label (e.g., "Self-reported", "From [Program Name]", "Lab: Thyrocare")
+   - Filter chips at top: All, Weight, Symptoms, Labs, Programs
+
+3. WEIGHT TREND CHART:
+   - Line chart showing weight over time (last 3 months default, expandable to 6/12 months/all time)
+   - Tap a data point to see the exact value + date
+   - "Log Weight" button (opens a simple input: weight in kg + date)
+
+4. ACTIVE COACH ACCESS CARD:
+   - "Currently sharing data with:"
+   - Coach name + avatar + program name + data categories shared + end date
+   - "Manage Access" button → shows toggle controls per data category
+   - If no active program: "No coach has access to your data"
+
+5. DATA EXPORT:
+   - "Download My Health Data" button → generates a PDF/CSV of all health records
+   - DPDP compliance: user can download their complete record at any time
+
+6. DATA DELETION:
+   - "Delete My Health Data" link (red text, in settings area)
+   - Confirmation dialog: "This will permanently delete all your health records from the platform. Your account will remain active. This action cannot be undone."
+   - DPDP compliance: users must be able to delete their data

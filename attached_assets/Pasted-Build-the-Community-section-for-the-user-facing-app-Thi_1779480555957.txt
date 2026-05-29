@@ -1,0 +1,34 @@
+Build the Community section for the user-facing app. This is the social hub of the platform.
+
+BACKEND CONTEXT: The admin panel already has a Community page with channels (General Discussion, Recipe Sharing, Coach Q&A, PCOS Support Group, Fitness Tips), member counts, moderation queue, and engagement analytics. The user app needs to be the consumer-facing side of this.
+
+STRUCTURE:
+- Bottom tab: "Community" with a chat-bubble icon
+- Top-level view: horizontal scrollable channel pills (All, General, Recipes, Q&A, Support Groups, Tips) — the active channel is highlighted
+- Below the pills: a vertically scrolling feed of posts within the selected channel
+
+POST CARD DESIGN (each post in the feed):
+- User avatar (circle, 40px) + display name + time ago (e.g., "2h ago")
+- If the poster is a Coach, show a small green "Coach" badge next to their name
+- Post body text (max 4 lines preview, "Read more" link if longer)
+- If the post has an image, show it below the text (rounded corners, full-width, max 300px height, object-fit cover)
+- If the post is a Recipe (channel = Recipes), show a special recipe card layout:
+  - Recipe photo (top)
+  - Recipe title (bold)
+  - Calorie + protein + carbs + fat summary in a horizontal row of mini badges
+  - "Save Recipe" bookmark icon (top right of photo)
+- Engagement row at bottom of each card: Heart icon + count, Comment icon + count, Bookmark icon
+- Tapping the Heart toggles like (fill animation)
+- Tapping the Comment icon opens the post detail with comments
+
+VISUAL STYLE:
+- Clean white cards with subtle shadow (0 2px 8px rgba(0,0,0,0.06))
+- 12px gap between cards
+- Font: Inter or system font, 14px body, 13px secondary text in #6B7280
+- Accent color: #22C55E (the green from the existing Vitalé brand)
+- Pull-to-refresh on the feed
+- Skeleton loading states (animated shimmer placeholders while loading)
+
+EMPTY STATE: If a channel has no posts, show an illustration with "Be the first to post!" and a CTA button.
+
+DATABASE: Posts table — id, user_id, channel_id, content_text, image_url, recipe_id (nullable), created_at, is_pinned, is_featured. Likes table — post_id, user_id, created_at. Comments table — id, post_id, user_id, content_text, created_at.

@@ -1,0 +1,6 @@
+- [Vitalé Community Module](vitale-community-module.md) — architecture, nav, state, and Magnetic Caps pattern for the community section of the Expo app.
+- [Vitalé Meal Module](vitale-meal-module.md) — MealContext, confetti pattern, SVG ring fix, Babel ??+|| quirk, weekly history approach.
+- [Vitalé Programs Module](vitale-programs-module.md) — ProgramContext, enrollment flow (DPDP consent → payment modal → confetti success), session data, 5-tab layout.
+- [Vitalé Health Module](vitale-health-module.md) — HealthContext, QuickLogSheet (8 log types), health-profile screen, FAB on home screen.
+- [Vitalé Profile & Social Module](vitale-profile-social.md) — Profile tab redesign, NotificationContext, MessagingContext, Settings, Onboarding, Badges, Edit Profile, Chat screens.
+- [Theme & UI polish system](theme-ui-system.md) — ThemeContext + useColors() architecture; ThemeProvider must be outermost in _layout.tsx; SkeletonRect width uses template-literal `${number}%` type not plain `string`.

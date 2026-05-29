@@ -1,0 +1,43 @@
+Make every menu item in the Profile screen functional. Currently most items navigate to nothing.
+
+CURRENT MENU ITEMS AND WHAT EACH SHOULD DO:
+
+1. "My Programs" → Navigate to My Programs view (already built — the enrolled programs list with progress bars and sessions). This should work since the Programs tab already has this content.
+
+2. "My Recipes" → New screen:
+   - 2 sub-tabs: "Saved" | "Created"
+   - Saved: grid of recipe cards the user bookmarked (query recipes where user_id in saved_recipes table)
+   - Created: grid of recipes the user posted (query recipes where author_id = user)
+   - If empty: "You haven't saved any recipes yet. Browse the community to discover meals!" + "Browse Recipes" button
+
+3. "Health Profile" → New screen (CRITICAL — this is the platform's moat):
+   - Personal Metrics card: Height, Weight, Age, Gender, BMI (auto-calculated), Health conditions (PCOD, Diabetes, etc.), Allergies
+   - "Edit" button opens editable form
+   - Weight Trend: line chart of weight over time (last 3 months, expandable)
+   - Health Timeline: vertical scrollable timeline of all logged health entries (weight, symptoms, mood, sleep, notes) sorted by date, most recent first
+   - Each entry: date + type icon + value + source label
+   - Active Coach Access card: "Currently sharing with: Dr. Priya Menon (Transform 90) — until Jul 2026" + "Manage Access" button
+   - "Download My Data" button (generates JSON/CSV export of all health_records for this user)
+   - "Delete Health Data" (red link, confirmation dialog required)
+
+4. "My Sessions" → Navigate to a consolidated sessions list showing upcoming + past sessions across ALL programs
+
+5. "Friends" (with badge count "7") → Friends list screen:
+   - List of friends with avatar, name, adherence %, streak
+   - "Add Friend" button at top → search by name or phone number
+   - Pending requests section (incoming: Accept/Decline, outgoing: "Sent" status)
+   - Tapping a friend → same bottom sheet modal as currently built (stats + "Remove Friend")
+
+6. "Settings" → New screen with sections:
+   - Account: Edit Profile, Change Password (phone OTP verification)
+   - Notifications: toggle switches for Meal reminders, Streak alerts, Session reminders, Community activity, Coach messages, Weekly summary
+   - Privacy: "Appear anonymous on leaderboard" toggle, Profile visibility (Public/Program Only/Private), Active data access grants view
+   - Preferences: Language (English/Hindi), Units (kg/lbs), Theme (Dark/Light/System), Custom nutrient display (choose 4 nutrients to show on home dashboard)
+   - About: App version, Terms of Service, Privacy Policy, DPDP Grievance Officer contact
+
+7. "Help & Support" → New screen:
+   - FAQ accordion (expandable questions): "How do I change my diet plan?", "How do I contact my coach?", "How is my data protected?", "How do I cancel a program?"
+   - "Contact Support" button → opens email compose to support@vitale.com
+   - "Report a Bug" button → opens a form (description + optional screenshot)
+
+8. "Log Out" → Confirmation dialog: "Are you sure you want to log out?" [Log Out] [Cancel] → On confirm: clear session, navigate to login screen

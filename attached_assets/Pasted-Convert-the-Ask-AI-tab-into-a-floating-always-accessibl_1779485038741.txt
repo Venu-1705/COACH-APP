@@ -1,0 +1,34 @@
+Convert the "Ask AI" tab into a floating, always-accessible chat overlay.
+
+CURRENT: Ask AI is a full bottom tab showing a basic chat with "Vitalé AI Health assistant".
+NEW: Remove it from the tab bar. Replace with a floating chat bubble.
+
+FLOATING BUBBLE:
+- Small green circle (48px diameter) with the Vitalé leaf icon (white) inside
+- Position: fixed, bottom: 80px (above tab bar), right: 20px
+- Subtle shadow: 0 4px 12px rgba(0,0,0,0.3)
+- Visible on Home and Community tabs only
+- On first launch ever: show a small tooltip pointing to the bubble: "Ask me anything about your health!" — dismisses on tap or after 5 seconds
+
+TAPPING THE BUBBLE:
+- Opens a bottom sheet modal (70% screen height, rounded top corners 20px)
+- Top of modal: drag handle bar (40px wide, 4px height, gray, centered)
+- Header: "Vitalé AI" + leaf icon + "X" close button (right)
+- Chat content: same as current Ask AI screen (conversation history, user bubbles green, AI bubbles dark gray)
+- Input bar at bottom of modal: text input + green send arrow
+- Swipe down on the modal to dismiss (like Instagram DM)
+
+CONTEXT-AWARE UPGRADE (make the AI actually useful):
+- When the user opens the AI chat, automatically inject their context into the system prompt:
+  - Current program name and coach
+  - Today's meal plan (what was assigned)
+  - Today's logging status (what they've logged so far)
+  - Current streak and adherence %
+  - Health conditions from their profile (PCOD, Diabetes, etc.)
+- This way, the AI can answer questions like "What should I eat for dinner?" by referencing their actual assigned meal, or "Am I on track this week?" by checking their real adherence data
+- Add quick suggestion chips above the input: "What should I eat?", "Am I on track?", "Meal alternatives", "My progress"
+
+CLOSE BEHAVIOR:
+- "X" button or swipe-down closes the modal
+- Chat history persists between opens (don't clear on close)
+- Bubble shows a small red dot badge if the AI has sent a proactive message (e.g., "You haven't logged lunch yet — need help?")

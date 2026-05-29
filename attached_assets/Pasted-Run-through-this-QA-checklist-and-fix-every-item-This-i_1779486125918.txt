@@ -1,0 +1,59 @@
+Run through this QA checklist and fix every item. This is the final pass before the app can be published.
+
+FUNCTIONAL QA:
+- [ ] Every button on every screen navigates somewhere or performs an action (NO dead buttons)
+- [ ] Every form submits data to the database (registration, meal log, health log, post creation, comments, friend requests, habit checkboxes, program enrollment, settings changes)
+- [ ] Every list loads real data from the database (not hardcoded mock data)
+- [ ] Pull-to-refresh works on: Home, Community Feed, Recipes, Leaderboard, Friends, My Programs
+- [ ] Search works on: Recipes search bar, Community search, Programs search
+- [ ] All filter chips work: Community channels, Recipe filters, Program category/difficulty filters
+- [ ] Streak counter calculates correctly: day is completed if 2+ of 3 main meals logged
+- [ ] XP counter adds up correctly across all XP sources
+- [ ] Leaderboard ranks correctly by adherence score within a program
+- [ ] League promotion/demotion logic runs on Monday reset
+
+NAVIGATION QA:
+- [ ] Bottom tab bar has exactly 4 tabs: Home, Community, Programs, Profile
+- [ ] No tab label is truncated
+- [ ] Back navigation works correctly on every pushed screen
+- [ ] Deep links from notifications navigate to the correct screen
+- [ ] Ask AI floating bubble appears on Home and Community tabs
+- [ ] FAB (+) on Home screen opens health log; FAB (+) on Community opens post composer
+
+DATA QA:
+- [ ] Meal log data appears in coach's dashboard in real-time
+- [ ] Health log entries appear in Health Profile timeline
+- [ ] User profile edits persist after app restart
+- [ ] Notification preferences persist after app restart
+- [ ] Theme preference persists after app restart
+- [ ] Friend requests update status correctly (pending → accepted)
+- [ ] Program enrollment creates an access_grant record for the coach
+- [ ] Program completion/end revokes the access_grant
+
+UI QA:
+- [ ] No screen shows "Mock Data Placeholder" text
+- [ ] No screen shows hardcoded test data (if it does, replace with dynamic data or proper empty state)
+- [ ] Loading skeletons appear while data is fetching
+- [ ] Error states appear when API calls fail (not blank screens)
+- [ ] Empty states appear when lists have no data (not blank screens)
+- [ ] All images load (no broken image icons)
+- [ ] Dark and Light themes both render correctly on every screen
+- [ ] Safe area insets are correct on iPhone (notch + home indicator)
+- [ ] Keyboard doesn't overlap input fields (input scrolls above keyboard)
+- [ ] Scroll performance is smooth (no janky lists — use virtualized lists for long feeds)
+
+SECURITY QA:
+- [ ] Auth token is stored securely (not in plain text)
+- [ ] API calls include auth headers
+- [ ] Coach can ONLY see user data for their active enrolled users (test with multiple coach accounts)
+- [ ] User cannot access another user's health data via API manipulation
+- [ ] Audit log writes happen on every coach data access
+
+PUBLISH PREP:
+- [ ] App icon designed (Vitalé leaf on green background)
+- [ ] Splash screen with logo
+- [ ] App name: "Vitalé"
+- [ ] Bundle ID configured for iOS/Android
+- [ ] Privacy policy URL configured
+- [ ] DPDP consent flow works at registration
+- [ ] Terms of Service accessible from Settings

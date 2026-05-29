@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm install *)",
+      "Bash(npm install *)",
+      "Bash(pnpm --version)",
+      "Bash(npm --version)",
+      "Bash(curl -fsSL https://get.pnpm.io/install.sh)",
+      "Bash(sh)",
+      "Bash(export PNPM_HOME=\"/Users/v/Library/pnpm\")",
+      "Bash(export PATH=\"$PNPM_HOME/bin:$PATH\")",
+      "Bash(npx expo *)",
+      "Bash(curl -s http://localhost:8081)",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "mcp__Claude_in_Chrome__browser_batch",
+      "mcp__Claude_in_Chrome__read_console_messages",
+      "mcp__Claude_in_Chrome__read_network_requests",
+      "Bash(jobs -l)",
+      "Bash(curl -s \"http://localhost:8081/node_modules/.pnpm/expo-router@6.0.23_@types+react-dom@19.1.11_@types+react@19.1.17__@types+react@19.1.17__950497bba3dbc1f6b1863109f86ef06a/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&transform.reactCompiler=true&unstable_transformProfile=hermes-stable\" -w \"\\\\nHTTP_STATUS:%{http_code}\")",
+      "Bash(pnpm rebuild *)",
+      "Bash(pnpm add *)",
+      "Bash(pkill -f \"expo start\")",
+      "Bash(echo \"Expo PID: $!\")",
+      "Bash(xargs cat *)",
+      "Bash(git -C /Users/v/Downloads/Community-Feed-Builderzip status)",
+      "Bash(git -C /Users/v/Downloads/Community-Feed-Builderzip diff --stat)",
+      "Bash(git -C /Users/v/Downloads/Community-Feed-Builderzip log --oneline -5)",
+      "Bash(git -C /Users/v/Downloads/Community-Feed-Builderzip add 'artifacts/mobile/app/\\(tabs\\)/programs.tsx' artifacts/mobile/app/program/[id].tsx artifacts/mobile/context/ProgramContext.tsx)"
+    ]
+  }
+}

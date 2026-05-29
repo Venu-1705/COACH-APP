@@ -1,0 +1,45 @@
+Build the complete onboarding flow for new users. Currently there is no visible login/signup screen.
+
+SPLASH SCREEN (shown for 2 seconds on app launch):
+- Vitalé logo (centered) + tagline: "Your health journey, all in one place"
+- Dark background matching the app theme
+- Subtle fade-in animation
+
+AUTH SCREEN:
+- "Welcome to Vitalé" header
+- "Sign in with Phone" button (primary — green, full width)
+  - Phone input with +91 country code pre-selected
+  - "Send OTP" → 6-digit OTP input screen
+  - Auto-read OTP (if on Android)
+  - On verification: check if user exists → login, or → onboarding flow
+- "Sign in with Google" button (secondary — outlined)
+- "Sign in with Apple" button (secondary — outlined, iOS only)
+- Privacy text at bottom: "By continuing, you agree to our Terms of Service and Privacy Policy"
+
+ONBOARDING (for new users, 4 screens with swipeable progress dots):
+
+Screen 1 — BASIC PROFILE:
+- Name input
+- Gender: Male / Female / Other / Prefer not to say
+- Date of birth picker
+- "Continue" button
+
+Screen 2 — HEALTH GOALS (multi-select cards):
+- "What are you working on?"
+- Cards: Weight Loss, Muscle Building, PCOD/PCOS, Diabetes, Gut Health, General Wellness, Prenatal, Mental Health
+- Each card has an icon + label, selectable (green border when selected)
+- "Continue" button
+
+Screen 3 — BODY METRICS (optional):
+- "Help your coach understand you better" (skip link at top)
+- Height (cm/ft toggle), Weight (kg), Health conditions (multi-select), Dietary preference (Veg/Vegan/Eggetarian/Non-veg/Jain)
+- "Continue" button
+
+Screen 4 — GET STARTED:
+- "You're all set!" + checkmark animation
+- DPDP consent notice (standalone, not buried in T&C):
+  "We collect your name, contact details, and health information you share. This enables coaching programs. Your data is never sold. You can download or delete it anytime."
+  [I Agree] [Read Full Policy]
+- Two paths after consent:
+  - "Browse Programs" → Explore Programs
+  - "I have a coach code" → text input for direct enrollment code

@@ -1,0 +1,43 @@
+Improve the Home Screen UI/UX with these specific changes:
+
+CURRENT ISSUES:
+1. The streak banner and Today's Plan look good but the "Today's Stats" section (calories 0/1335, protein 0g, water 2/8) uses plain dark cards with no visual richness
+2. The "My Programme" card is too minimal — just "Day 3 Active Programme" with an arrow
+3. The "Week in Review" card is good but not dismissable after the user has seen it
+4. The green FAB overlaps with community preview content at the bottom
+
+FIXES:
+
+1. TODAY'S STATS — upgrade from plain number cards to circular progress rings:
+   - Calories: large circular ring (60px diameter), green fill proportional to progress, number in center ("0 / 1335"), "kcal" label below
+   - Protein: same ring style, blue color, "0g / 72g"
+   - Water: same ring style, cyan/teal color, "2 / 8 glasses"
+   - Add a 4th ring: Fibre (orange color, relevant for PCOD/gut health users)
+   - All 4 rings in a horizontal row, evenly spaced
+   - Each ring is tappable — tapping Calories opens today's nutrition breakdown, tapping Water opens the water log (+/- interface as a mini bottom sheet)
+
+2. MY PROGRAMME CARD — make it richer:
+   - Show program name prominently: "Transform 90"
+   - Circular progress ring (mini, 36px) showing overall completion: "28%"
+   - "Day 3 of 84" text
+   - Today's focus: "Today: Upper body + Diet Chart review"
+   - Coach avatar + name: "Dr. Priya Menon"
+   - "Continue →" button (green text)
+   - If user is enrolled in multiple programs, show a horizontally scrollable card carousel
+
+3. WEEK IN REVIEW — add dismiss:
+   - "X" button in top-right corner to dismiss the card
+   - Once dismissed, it moves to "View in Weekly Report" — accessible from Profile → My Progress
+   - Add a confetti micro-animation when the card shows "Promoted" in league movement
+
+4. FAB POSITION:
+   - Move FAB to bottom-right, 16px above the new 4-tab bar
+   - When the user scrolls down on the home screen, the FAB should shrink slightly (48px → 40px) to reduce visual interference
+   - On scroll up, it returns to 48px
+
+5. GREETING — add time awareness and personalization:
+   - Before 12 PM: "Good morning"
+   - 12 PM–5 PM: "Good afternoon"
+   - 5 PM–9 PM: "Good evening"
+   - After 9 PM: "Wind down time"
+   - Add a one-line motivational sub-text that rotates daily: "Day 3 of your journey. Every meal counts." / "You're in the top 20% this week. Keep going." / "Your streak is on fire. Don't stop now."

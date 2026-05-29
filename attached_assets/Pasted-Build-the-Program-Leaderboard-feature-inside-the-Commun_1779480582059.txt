@@ -1,0 +1,36 @@
+Build the Program Leaderboard feature inside the Community tab.
+
+BACKEND CONTEXT: The admin has leaderboard_scores table with user_id, program_id, week_start_date, adherence_score, streak_days, league_tier. The coach dashboard shows per-program adherence data.
+
+ACCESS: Add a "Leaderboard" tab/section within the Community tab — accessible via a second row of tabs at the top: "Feed" | "Leaderboard" | "Friends"
+
+LEADERBOARD SCREEN:
+- Top: Program selector dropdown (user sees only programs they're enrolled in) — maps to the Programs entity in admin (PCOS Management, Weight Loss, Transform 90, etc.)
+- Below: Current week indicator ("Week of Apr 21 – Apr 27") with left/right arrows to navigate past weeks
+- League badge: Show the user's current league tier (Bronze / Silver / Gold / Diamond) with a colored shield icon
+
+MAGNETIC CAPS DISPLAY (this is the key UX innovation — reference Cult.fit):
+- Do NOT show the full ranked list
+- Show only 3 entries:
+  1. The person directly ABOVE the current user (with their rank, avatar, name, adherence score)
+  2. The CURRENT USER (highlighted row — green left border, slightly larger, bold name, their rank + adherence score + streak flame icon + streak count)
+  3. The person directly BELOW the current user
+- Between each row, show the points gap (e.g., "↑ 12 pts to overtake")
+- This creates urgency without the overwhelm of seeing rank #47 of 200
+
+BELOW THE MAGNETIC CAPS:
+- "View Full Leaderboard" expandable link — tapping this reveals the full ranked list with scroll
+- Full list: Rank # | Avatar | Name | Adherence Score | Streak | League Badge
+- Top 3 get gold/silver/bronze medal icons next to their rank
+- Current user's row is sticky-highlighted (green background) even when scrolling
+
+RANK MOVEMENT TOAST:
+- When the leaderboard loads, if the user moved up since their last visit, show a celebratory toast: "You moved up 3 spots this week!" with a confetti micro-animation
+- If they moved down: subtle neutral toast "You dropped 2 spots. Keep logging!"
+
+WEEKLY RESET:
+- Every Monday 00:00 IST, leaderboard resets
+- Show a "Last week's results" summary card at the top on Monday: "You finished #12 in Silver League — promoted to Gold!"
+
+PRIVACY:
+- Users can toggle "Appear as Anonymous" in settings — their entry shows as "Anonymous User" with a generic avatar but they still see their own real data

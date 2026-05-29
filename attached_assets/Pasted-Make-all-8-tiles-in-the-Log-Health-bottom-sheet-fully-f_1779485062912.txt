@@ -1,0 +1,67 @@
+Make all 8 tiles in the "Log Health" bottom sheet fully functional.
+
+CURRENT STATE: The Log Health modal shows a beautiful 4x2 grid with icons (Weight, Water, Sleep, Energy, Mood, Symptoms, Period, Note). But tapping any tile likely does nothing.
+
+WIRE EACH TILE:
+
+1. WEIGHT:
+   - Opens a number input with a large scrollable weight picker (kg, 1 decimal place)
+   - Pre-fills with last logged weight
+   - "Log Weight" button
+   - After logging: updates weight trend chart in Health Profile
+   - Writes to health_records: record_type: "weight", value, unit: "kg", recorded_date, source: "manual"
+
+2. WATER:
+   - Shows 8 glass icons in a 4x2 grid. Tapping a glass fills it (blue color). Each tap = +1 glass
+   - Shows "X / 8 glasses today"
+   - Already-logged glasses from the home screen counter carry over
+   - Auto-saves on each tap (no submit button needed)
+
+3. SLEEP:
+   - Hour picker: scrollable wheel, 0.5-hour increments (4h to 12h)
+   - Optional bedtime/wake time input
+   - Sleep quality selector: Poor / Fair / Good / Excellent (4 emoji-style icons)
+   - "Log Sleep" button
+   - Writes to health_records: record_type: "sleep"
+
+4. ENERGY:
+   - 5-level horizontal selector with battery icons (empty → full)
+   - Labels: Very Low / Low / Normal / High / Very High
+   - One-tap selection, auto-saves
+   - Writes to health_records: record_type: "energy"
+
+5. MOOD:
+   - 5 emoji selector (same as current design): 😢 😕 😐 🙂 😄
+   - One-tap selection, auto-saves
+   - Optional: "What's on your mind?" text input (1-2 lines)
+   - Writes to health_records: record_type: "mood"
+
+6. SYMPTOMS:
+   - Multi-select checklist of common symptoms:
+     - Bloating, Headache, Fatigue, Cramps, Acne, Hair fall, Constipation, Acidity, Nausea, Joint pain, Brain fog, Anxiety
+   - Each selected symptom → severity picker: Mild (yellow) / Moderate (orange) / Severe (red)
+   - Optional note text field
+   - "Log Symptoms" button
+   - Writes to health_records: record_type: "symptom", value: {symptoms: [{name, severity}]}
+   - THIS IS CRITICAL FOR PCOD/GUT HEALTH COACHES — they need this data
+
+7. PERIOD:
+   - Toggle: "Period started today" / "Period ended today"
+   - If started: Flow level selector (Light / Medium / Heavy)
+   - Associated symptoms auto-suggested: Cramps, Bloating, Mood swings, Fatigue
+   - Cycle day counter: "Day X of cycle" (auto-calculated from last period start)
+   - "Log" button
+   - Writes to health_records: record_type: "period"
+
+8. NOTE:
+   - Free text input (multi-line, up to 500 chars)
+   - Placeholder: "How are you feeling? Any observations about your health today..."
+   - "Save Note" button
+   - Writes to health_records: record_type: "note"
+
+AFTER LOGGING ANY HEALTH METRIC:
+- Success toast: "✓ Logged! +3 XP"
+- Modal stays open so user can log multiple things
+- "Done" button at top closes the modal
+- All entries appear in the Health Profile timeline
+- If user has active program: coach can see these entries via access_grants

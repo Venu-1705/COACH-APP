@@ -1,0 +1,55 @@
+Build the Program Detail view and enrollment flow — currently tapping a program card shows nothing.
+
+TRIGGER: Tapping any program card in "Explore Programs" (page 15).
+
+PROGRAM DETAIL SCREEN:
+
+HERO SECTION:
+- Gradient background matching the program card color (pink for Transform 90, purple for PCOS)
+- Program title (large, bold, white)
+- Tagline: "Your 90-day body transformation journey"
+- Category badge: "Weight Loss" (top right)
+
+COACH SECTION:
+- Coach avatar (56px) + name + specialization + rating (stars)
+- "Message Coach" button (if enrolled) — opens coach chat
+
+OVERVIEW TAB | CURRICULUM TAB | REVIEWS TAB (3-tab switcher):
+
+OVERVIEW:
+- Description: 2-3 paragraphs about the program
+- "What's Included" list:
+  - ✓ Personalized diet chart (updated weekly)
+  - ✓ 2 group sessions per week
+  - ✓ 1 one-on-one consultation per month
+  - ✓ Community access
+  - ✓ Daily habit tracking
+- Duration: "12 weeks"
+- Enrolled: "156 members"
+- Avg completion: "72%"
+
+CURRICULUM:
+- Week-by-week accordion:
+  - Week 1: "Foundation — Understanding your body" (3 sessions, 1 diet chart)
+  - Week 2: "Building habits" (2 sessions, habit tracker unlocked)
+  - etc.
+- Completed weeks show green checks (for enrolled users)
+
+REVIEWS:
+- Star distribution bar chart (5★: 80%, 4★: 15%, etc.)
+- Review cards: user avatar + name + date + star rating + review text
+- "Write a Review" button (only for users who completed the program)
+
+BOTTOM STICKY BAR:
+- If NOT enrolled:
+  - Price: "₹4,999" (or "Free")
+  - "Enroll Now" button (green)
+  - Tapping "Enroll Now" triggers:
+    1. DPDP consent modal: "By enrolling, you grant Dr. Priya Menon access to your meal logs, weight/BMI logs, and symptom notes for the duration of this program (12 weeks). This access is automatically removed when the program ends." [Confirm & Enroll] [Cancel]
+    2. Razorpay payment checkout (if paid program)
+    3. Success screen with confetti: "Welcome to Transform 90!"
+    4. Redirect to My Programs → program now shows with Day 1 status
+
+- If ALREADY enrolled:
+  - "Continue Program" button (green) → navigates to program home (day view with diet chart, habits, sessions)
+  - Progress bar: "Week 3 of 12 — 28% complete"

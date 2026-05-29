@@ -1,0 +1,33 @@
+Build a dedicated Recipe Sharing experience within the Community section.
+
+CONTEXT: The coach backend has a Recipe Library (recipes table with id, author_id, author_type, title, ingredients[], steps, nutrition_summary, program_id). The coach can "feature" recipes. The user app is the consumer + contributor side.
+
+ACCESS: Within the Community "Feed" tab, the "Recipes" channel already exists. But also add a dedicated "Recipes" icon in the bottom navigation bar (or as a prominent shortcut on the Home screen).
+
+RECIPE BROWSE VIEW:
+- Top: Search bar ("Search recipes...")
+- Below: Horizontal filter chips: All, Coach Picks (featured), Most Saved, My Recipes, dietary tags (Veg, Vegan, High Protein, Low Carb, Gluten Free)
+- Grid layout (2 columns) of recipe cards:
+  - Recipe photo (square, rounded corners)
+  - Recipe title (bold, 1 line max)
+  - Author name + avatar (small)
+  - Calorie count badge (bottom-left of photo)
+  - Bookmark icon (top-right of photo, tappable)
+  - If "Coach Pick" — show a small green star badge
+
+RECIPE DETAIL VIEW (tap a recipe card):
+- Hero image (full width, 250px height)
+- Title (large, bold)
+- Author row: avatar + name + "Coach" badge if applicable + time posted
+- Nutrition bar: horizontal row showing Calories | Protein | Carbs | Fat with circular progress indicators
+- Servings adjuster: "–" [2 servings] "+" — adjusting recalculates ingredient quantities
+- Ingredients section: checklist format (tappable checkboxes, so users can check off as they cook)
+- Steps section: numbered steps, clean typography, generous spacing
+- "Add to Today's Meal Log" button (green, full-width) — tapping logs this recipe as a meal entry for the selected meal slot (breakfast/lunch/dinner/snack)
+- "Save Recipe" bookmark button
+- "Share" button (share to community feed or external)
+- Comments section below (same comment UI as post detail)
+
+MY SAVED RECIPES:
+- Accessible from the Recipes browse view via the "Saved" filter
+- Also accessible from the user's profile under a "Saved Recipes" tab

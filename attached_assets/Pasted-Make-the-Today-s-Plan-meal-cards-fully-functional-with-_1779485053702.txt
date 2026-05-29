@@ -1,0 +1,58 @@
+Make the Today's Plan meal cards fully functional with real logging behavior.
+
+CURRENT STATE: The home screen shows 4 meal slots (Breakfast 8:00 AM — Oats Porridge, Mid-Morning 11:00 AM — Moong Dal Chilla, Lunch 1:30 PM — Quinoa Khichdi, Dinner 7:30 PM — Palak Paneer). Each has calories + protein. But tapping a meal card likely shows nothing or a basic placeholder.
+
+MAKE EACH MEAL CARD FUNCTIONAL:
+
+TAPPING A MEAL CARD → opens a Meal Detail screen (push navigation, slide from right):
+
+MEAL DETAIL SCREEN:
+- Top: Meal type label + time ("BREAKFAST — 8:00 AM")
+- Meal name (large, bold): "Oats Porridge with Almonds & Banana"
+- Coach badge: "Assigned by Dr. Priya"
+- Photo: placeholder image of the dish (use a generic healthy food image if no specific photo available — do NOT leave this blank)
+
+- RECIPE TAB (default):
+  - Ingredients list with quantities:
+    - "1/2 cup rolled oats"
+    - "1 cup milk (toned)"
+    - "5-6 almonds, sliced"
+    - "1/2 banana, sliced"
+    - "1 tsp honey"
+  - Preparation steps (numbered)
+  - Cook time: "10 mins"
+  - Servings: 1
+
+- NUTRITION TAB:
+  - Horizontal nutrition badges: 340 kcal | 13g protein | 52g carbs | 8g fat | 6g fibre
+  - Visual bar chart comparing this meal's nutrition to daily targets
+
+- ACTION BUTTONS (bottom, sticky):
+  - "I ate this ✓" — large green button (primary)
+    - On tap: meal status changes to green checkmark on home screen
+    - +10 XP animation floats up
+    - Streak progress ring on home updates
+    - Meal data written to nutrition_logs table: user_id, date, meal_slot, food_items, logged_type: "planned", points_earned: 10
+
+  - "Log something else" — outlined button (secondary)
+    - Opens Alternative Meal Logger:
+      - Search bar: "Search food..." (connects to food database)
+      - Recent meals section (last 5 logged alternatives)
+      - Manual entry: "Quick add" — meal name + estimated calories
+      - Optional reason dropdown: "Why did you switch?" (Ingredient not available / Eating out / Preference / Other)
+      - Side-by-side nutrition comparison card: "Planned: 340 kcal, 13g protein" vs "Your meal: [values]"
+      - "Log This Meal" button
+      - Writes to nutrition_logs with logged_type: "alternative", points_earned: 5
+      - +5 XP animation
+
+  - "Skip this meal" — small text link (tertiary, below buttons)
+    - Confirmation: "Skipping won't count toward your streak. Are you sure?"
+    - On confirm: meal shows gray "Skipped" status on home screen
+    - No XP earned
+
+POST-LOGGING UPDATES (must happen immediately):
+- Home screen adherence counter updates: "1/4 meals" → "2/4 meals"
+- Today's Stats calorie/protein rings update with the logged meal's values
+- If all 4 meals logged: trigger "Perfect Day!" celebration overlay (confetti + badge if first time)
+- Streak logic: day is "completed" if 2+ of 3 main meals (Breakfast, Lunch, Dinner) are logged. Mid-morning/snacks are bonus XP only
+- Coach dashboard (backend) receives the log entry in real-time
